@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhóm 12 - Team Portfolio Showcase (Enhanced)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-blue': '#4F46E5',
+                        'neon-pink': '#EC4899',
+                        'neon-green': '#10B981',
+                        'dark-bg': '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <video autoplay muted loop id="video-bg">
+        <source src="gradient_video.mp4" type="video/mp4">
+    </video>
+    
+    <div class="main-content">
+        
+        <!-- HEADER VÀ GIỚI THIỆU CHUNG -->
+        <header class="text-center mb-16 pt-4">
+            <div class="flex justify-center items-center space-x-4 mb-4">
+                <!-- Icon động (Lightning Bolt) -->
+                <i data-lucide="zap" class="w-10 h-10 text-yellow-400 animate-spin-slow"></i>
+                <h1 class="text-6xl md:text-8xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-neon-blue to-neon-pink animate-pulse-neon shadow-text">
+                    NHÓM 12
+                </h1>
+                <i data-lucide="zap" class="w-10 h-10 text-yellow-400 animate-spin-slow"></i>
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-light text-gray-300 mb-6 animate-fade-in">
+                Đội Ngũ Kiến Tạo Tương Lai Công Nghệ
+            </h2>
+            
+            <div class="max-w-3xl mx-auto text-gray-200 leading-relaxed border-t-2 border-b-2 border-neon-blue/70 py-4 px-4 bg-dark-bg/50 rounded-lg shadow-xl animate-slide-in-up">
+                 <!-- Icon động (Atom) -->
+                <i data-lucide="atom" class="inline w-5 h-5 text-neon-green mr-2 animate-bounce-slow"></i>
+                <p class="text-lg inline-block">
+                    Chào mừng đến với Nhóm 12! Chúng tôi là một tập thể trẻ đầy nhiệt huyết, đam mê công nghệ và sáng tạo không ngừng. Với sự kết hợp đa dạng của các chuyên môn từ phát triển phần mềm, thiết kế giao diện (UX/UI) đến lập trình di động, chúng tôi cam kết mang đến những giải pháp công nghệ toàn diện và ấn tượng nhất. Chúng tôi làm việc cùng nhau để biến ý tưởng thành sản phẩm thực tế.
+                </p>
+            </div>
+        </header>
+
+        <section class="member-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        </section>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-700/50">
+            <p class="text-gray-400 text-sm animate-fade-in-slow">© 2025 Nhóm 12. Tự tin - Sáng tạo - Chuyên nghiệp.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

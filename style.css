@@ -1,0 +1,152 @@
+/*
+ * Tệp style.css: Định dạng và Hiệu ứng cho Nhóm 12 Portfolio Showcase
+ * Đã thêm nhiều Keyframes và Animation để làm trang web bắt mắt hơn
+ */
+
+/* -------------------------------------- */
+/* 1. KEYFRAMES & CUSTOM ANIMATIONS (MỚI) */
+/* -------------------------------------- */
+
+/* Hiệu ứng nhấp nháy neon cho tiêu đề */
+@keyframes pulse-neon {
+    0%, 100% { 
+        transform: scale(1); 
+        text-shadow: 0 0 5px rgba(79, 70, 229, 0.5), 0 0 10px rgba(79, 70, 229, 0.4);
+    }
+    50% { 
+        transform: scale(1.01); 
+        text-shadow: 0 0 15px rgba(79, 70, 229, 0.9), 0 0 30px rgba(236, 72, 153, 0.7);
+    }
+}
+
+/* Hiệu ứng chuyển động gradient cho nền (Fallback/Default) */
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Hiệu ứng mờ dần khi xuất hiện (Fade In) */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Hiệu ứng trượt lên từ dưới (Slide In Up) */
+@keyframes slide-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hiệu ứng xoay chậm (Dùng cho icon) */
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Hiệu ứng nảy chậm (Dùng cho icon) */
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(-5%); }
+    50% { transform: translateY(0); }
+}
+
+/* -------------------------------------- */
+/* 2. THẺ BODY & NỀN */
+/* -------------------------------------- */
+
+body {
+    background: linear-gradient(-45deg, #0F172A, #1E3A8A, #4F46E5, #34D399);
+    background-size: 400% 400%;
+    animation: gradient-shift 20s ease infinite;
+    min-height: 100vh;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem; /* Thêm padding tổng thể */
+}
+
+#video-bg {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(0.3); /* Giảm độ sáng hơn nữa */
+}
+
+.main-content {
+    max-width: 1280px; /* Tăng max-width */
+    width: 100%;
+    margin: 3rem auto;
+    padding: 3rem;
+    backdrop-filter: blur(10px); /* Tăng độ mờ */
+    background-color: rgba(255, 255, 255, 0.08); /* Nền mờ hơn */
+    border-radius: 2rem; 
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+/* Áp dụng animation cho các phần tử */
+.animate-pulse-neon { animation: pulse-neon 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 15s linear infinite; }
+.animate-bounce-slow { animation: bounce-slow 1.5s ease-in-out infinite alternate; }
+.animate-fade-in { animation: fade-in 1.5s ease-out; }
+.animate-fade-in-slow { animation: fade-in 3s ease-out; }
+.animate-slide-in-up { animation: slide-in-up 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+/* -------------------------------------- */
+/* 3. THẺ THÀNH VIÊN (MEMBER CARD) */
+/* -------------------------------------- */
+
+/* Căn chỉnh bố cục grid */
+.member-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Thêm hiệu ứng xuất hiện theo cascade */
+    animation: fade-in 2s ease-out 1s both; 
+    --stagger: 0.1s; /* Định nghĩa biến cho độ trễ */
+}
+
+@media (min-width: 1024px) {
+    .member-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+
+.member-card-hover {
+    transition: transform 0.3s ease-in-out, box-shadow 0.4s ease-in-out, background-color 0.3s;
+    cursor: pointer;
+    background-color: rgba(15, 23, 42, 0.8);
+    /* Animation xuất hiện cá nhân */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slide-in-up 0.8s ease-out forwards;
+}
+
+/* Hiệu ứng trễ (Staggered Animation) - sẽ được tính toán trong script.js */
+.member-card-hover:nth-child(1) { animation-delay: 0s; }
+.member-card-hover:nth-child(2) { animation-delay: 0.1s; }
+.member-card-hover:nth-child(3) { animation-delay: 0.2s; }
+.member-card-hover:nth-child(4) { animation-delay: 0.3s; }
+.member-card-hover:nth-child(5) { animation-delay: 0.4s; }
+
+
+.member-card-hover:hover {
+    transform: translateY(-15px) scale(1.07); /* Tăng hiệu ứng nảy */
+    background-color: rgba(25, 35, 55, 1);
+    box-shadow: 0 25px 80px rgba(79, 70, 229, 0.9), 0 0 70px rgba(236, 72, 153, 0.8);
+}
+
+.profile-img-container {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    transition: all 0.5s;
+}
+
+.member-card-hover:hover .profile-img-container {
+     box-shadow: 0 0 40px rgba(79, 70, 229, 1);
+     transform: scale(1.05);
+}
